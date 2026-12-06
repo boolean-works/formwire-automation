@@ -105,7 +105,16 @@ Limits in this demo: delays are shortened to 1.5 s (production would hand them t
 
 Mobile, measured on the live site with Lighthouse 13.7.
 
-LIGHTHOUSE_TABLE
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` landing | 100 | 100 | 100 | 100 | 0.9 s | 0 |
+| `/app` flow builder | 99 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/app/runs` | 100 | 100 | 100 | 100 | 0.9 s | 0 |
+| `/app/runs/run_s04` run detail | 100 | 100 | 100 | 100 | 1.0 s | 0 |
+| `/app/leads` | 100 | 100 | 100 | 100 | 0.9 s | 0 |
+| `/app/integrations` | 100 | 100 | 100 | 100 | 0.9 s | 0 |
+
+Measured 6 December 2026.
 
 ## Image credits
 
