@@ -72,10 +72,44 @@ export function Builder() {
 }
 
 export function BuilderSkeleton() {
+  const order = executionOrder(defaultFlow)
   return (
-    <div className="flex flex-1 flex-col lg:h-[calc(100dvh-3.5rem)]" aria-busy="true" aria-label="Loading the builder">
-      <div className="h-[7.25rem] border-b border-line sm:h-16" />
-      <div className="fw-grid-bg h-[56dvh] min-h-[22rem] flex-1 lg:h-auto" />
+    <div className="flex flex-1 flex-col lg:h-[calc(100dvh-3.5rem)]" aria-busy="true">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2.5 sm:px-5">
+        <div className="mr-auto min-w-0">
+          <h1 className="truncate text-[0.9375rem] font-semibold">{defaultFlow.name}</h1>
+          <p className="font-mono text-[0.6875rem] text-muted">/api/hooks/{defaultFlow.id}</p>
+        </div>
+        <div className="h-11 w-44 rounded-lg border border-line bg-surface" />
+        <div className="h-11 w-[16.25rem] rounded-lg border border-line bg-surface-2" />
+        <div className="h-11 w-[6.5rem] rounded-lg bg-violet-strong/60" />
+        <div className="h-11 w-[4.75rem] rounded-lg border border-line lg:hidden" />
+        <div className="hidden h-11 w-[6.6rem] rounded-lg border border-line sm:block" />
+      </div>
+      <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
+        <div className="hidden w-52 flex-none border-r border-line bg-surface lg:block" />
+        <div className="fw-grid-bg h-[56dvh] min-h-[22rem] flex-1 lg:h-auto" />
+      </div>
+      <section className="grid flex-none grid-cols-1 border-t border-line bg-surface lg:h-56 lg:grid-cols-[18rem_1fr]" aria-label="Test run">
+        <div className="border-b border-line p-3 lg:overflow-auto lg:border-b-0 lg:border-r">
+          <h2 className="font-mono text-[0.6875rem] uppercase tracking-wide text-muted">Steps in order</h2>
+          <ol className="mt-2 space-y-1">
+            {order.map((n, i) => (
+              <li key={n.id} className="flex min-h-10 items-center gap-2 px-2 text-sm">
+                <span className="w-4 font-mono text-xs text-muted">{i + 1}</span>
+                <NodeIcon kind={n.kind} className="size-4 flex-none text-muted" />
+                <span className="min-w-0 flex-1 truncate">{n.label}<span className="ml-1.5 font-mono text-xs text-muted">{summary(n)}</span></span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="flex min-h-40 flex-col p-3 lg:min-h-0">
+          <h2 className="font-mono text-[0.6875rem] uppercase tracking-wide text-muted">Run log</h2>
+          <div className="fw-code mt-2 flex-1 rounded-lg border border-line bg-surface-2 p-3 text-[0.75rem]">
+            <p className="text-muted">Press Test run to send {sampleLeads[0].name}&rsquo;s enquiry through the flow. Try &ldquo;Flaky CRM&rdquo; to watch retries.</p>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

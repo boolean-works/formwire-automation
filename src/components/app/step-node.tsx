@@ -47,7 +47,7 @@ function StepNodeView({ data, selected }: NodeProps<StepNodeType>) {
       data-testid={`node-${node.id}`}
       data-status={status ?? "idle"}
     >
-      {kind !== "trigger" && <Handle type="target" position={vertical ? Position.Top : Position.Left} aria-label={`Connect into ${node.label}`} />}
+      {kind !== "trigger" && <Handle type="target" position={vertical ? Position.Top : Position.Left} />}
       <div className="flex items-center justify-between gap-2">
         <span className={`inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium ${kindMeta[kind].tone}`}>
           <NodeIcon kind={kind} className="size-3.5" />
@@ -59,7 +59,7 @@ function StepNodeView({ data, selected }: NodeProps<StepNodeType>) {
       <p className="truncate font-mono text-xs text-muted">{summary(node)}</p>
       {(status === "retrying" || (attempt ?? 1) > 1) && <p className="mt-1.5 font-mono text-[0.6875rem] text-warn">attempt {attempt}/3</p>}
       {note && (status === "skipped" || status === "failed") && <p className="mt-1.5 line-clamp-2 text-[0.6875rem] text-muted">{note}</p>}
-      <Handle type="source" position={vertical ? Position.Bottom : Position.Right} aria-label={`Connect from ${node.label}`} />
+      <Handle type="source" position={vertical ? Position.Bottom : Position.Right} />
     </div>
   )
 }

@@ -45,7 +45,7 @@ function StepRow({ step, run, index }: { step: Step; run: Run; index: number }) 
         <div className="grid gap-4 px-4 pb-4 md:grid-cols-2 md:pl-[3.75rem]">
           {step.attempts.length > 0 && (
             <div className="md:col-span-2">
-              <h4 className="font-mono text-[0.6875rem] uppercase tracking-wide text-muted">Attempts</h4>
+              <h3 className="font-mono text-[0.6875rem] uppercase tracking-wide text-muted">Attempts</h3>
               <ol className="mt-2 space-y-1.5">
                 {step.attempts.map((a) => (
                   <li key={a.n} className="flex flex-wrap items-baseline gap-x-3 font-mono text-xs">
@@ -61,13 +61,13 @@ function StepRow({ step, run, index }: { step: Step; run: Run; index: number }) 
           {step.note && <p className="text-sm text-fg-2 md:col-span-2">{step.note}</p>}
           {step.input !== undefined && (
             <div>
-              <h4 className="font-mono text-[0.6875rem] uppercase tracking-wide text-muted">Input</h4>
+              <h3 className="font-mono text-[0.6875rem] uppercase tracking-wide text-muted">Input</h3>
               <div className="mt-2"><Json value={step.input} /></div>
             </div>
           )}
           {step.output !== undefined && (
             <div>
-              <h4 className="font-mono text-[0.6875rem] uppercase tracking-wide text-muted">Output</h4>
+              <h3 className="font-mono text-[0.6875rem] uppercase tracking-wide text-muted">Output</h3>
               <div className="mt-2"><Json value={step.output} /></div>
             </div>
           )}

@@ -45,7 +45,7 @@ export function CommandPalette() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm text-muted hover:border-line-strong" data-testid="cmdk-open">
+      <button type="button" onClick={() => setOpen(true)} aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm text-muted hover:border-line-strong" data-testid="cmdk-open">
         <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="9" cy="9" r="5" /><path d="m13 13 3.5 3.5" /></svg>
         <span className="hidden sm:inline">Commands</span>
         <kbd className="fw-kbd hidden sm:inline">⌘K</kbd>

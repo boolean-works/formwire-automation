@@ -4,7 +4,10 @@ import Link from "next/link"
 import { RunDetail } from "@/components/app/run-detail"
 import { buildSampleRuns } from "@/lib/sample-runs"
 
-export const metadata: Metadata = { title: "Run detail", description: "Step timings, attempts, payloads and errors for one run.", robots: { index: false } }
+export async function generateMetadata({ params }: PageProps<"/app/runs/[id]">): Promise<Metadata> {
+  const { id } = await params
+  return { title: `Run ${id}`, description: "Step timings, attempts, payloads and errors for one Formwire run.", alternates: { canonical: `/app/runs/${id}` } }
+}
 
 export async function generateStaticParams() {
   return (await buildSampleRuns()).map((r) => ({ id: r.id }))
