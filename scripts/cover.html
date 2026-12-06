@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Formwire cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  :root { --bg: #0b1222; --slate: #0f172a; --line: rgba(148,163,184,.14); --text: #e6ebf5; --muted: #94a3b8; --violet: #7c5cff; --violet-ink: #b3a3ff; --cyan: #22d3ee; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: "Inter Tight", sans-serif; overflow: hidden; position: relative; }
+  body::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 80%); }
+  body::after { content: ""; position: absolute; width: 900px; height: 900px; right: -200px; top: -300px; background: radial-gradient(circle, rgba(124,92,255,.35), transparent 60%); filter: blur(10px); pointer-events: none; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); }
+  .win { position: absolute; z-index: 2; border-radius: 14px; overflow: hidden; border: 1px solid rgba(148,163,184,.22); background: var(--slate); box-shadow: 0 40px 100px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(124,92,255,.08); }
+  .win .bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid rgba(148,163,184,.16); background: #111a2e; }
+  .win .bar i { width: 10px; height: 10px; border-radius: 50%; background: #33446b; display: block; }
+  .win .bar span { margin-left: 12px; font: 12px "JetBrains Mono", monospace; color: var(--muted); }
+  .win img { display: block; width: 100%; }
+  .phone { position: absolute; z-index: 3; padding: 9px; border-radius: 44px; background: #1d2948; border: 1px solid rgba(148,163,184,.3); box-shadow: 0 50px 90px -40px rgba(0,0,0,.95); }
+  .phone img { display: block; width: 100%; border-radius: 35px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(148,163,184,.25); font: 14px "JetBrains Mono", monospace; color: var(--text); background: rgba(15,23,42,.7); }
+  .chip b { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); display: block; }
+  .z { position: relative; z-index: 2; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const win = (img, style, url = "formwire-automation.vercel.app/app") => `<div class="win" style="${style}"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><img src="${S(img)}"></div>`
+const phone = (img, style) => `<div class="phone" style="${style}"><img src="${S(img)}"></div>`
+const head = (tag, title, sub) => `
+  <div class="z" style="position:absolute;left:96px;top:80px;right:96px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <p style="font-weight:600;font-size:26px;letter-spacing:-.02em">Formwire</p>
+      <p class="eyebrow" style="font-size:13px">${tag} · booleanworks.com</p>
+    </div>
+    <h1 style="font-size:70px;line-height:1.02;letter-spacing:-.035em;font-weight:600;margin-top:34px">${title}</h1>
+    <p style="font-size:23px;line-height:1.45;margin-top:14px;color:#c4cee0;max-width:1150px">${sub}</p>
+  </div>`
+let html = ""
+if (mode === "cover") {
+  html = `
+  <div class="z" style="position:absolute;left:80px;top:88px;width:600px">
+    <p class="eyebrow">Enquiry-to-CRM automation · SaaS</p>
+    <h1 style="font-size:104px;line-height:.95;letter-spacing:-.045em;font-weight:600;margin-top:26px">Formwire</h1>
+    <p style="font-size:30px;line-height:1.25;letter-spacing:-.02em;margin-top:22px;font-weight:500">Every enquiry in the CRM.<br><span style="color:var(--violet-ink)">Every time.</span></p>
+    <p style="font-size:20px;line-height:1.5;margin-top:22px;color:#c4cee0;max-width:540px">A visual flow builder with a real Node executor: retries with backoff, idempotency keys, run logs and failure alerts.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:30px">
+      <span class="chip"><b></b>React Flow</span><span class="chip"><b></b>retries + backoff</span><span class="chip"><b></b>n8n export</span>
+    </div>
+  </div>
+  ${win("desktop-run-midflight-dark", "left:700px;top:120px;width:1020px")}
+  ${win("desktop-run-detail", "left:330px;top:700px;width:720px", "formwire-automation.vercel.app/app/runs/run_s04")}
+  ${phone("mobile-run-midflight", "left:1210px;top:560px;width:280px")}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `
+  <div class="z" style="position:absolute;left:56px;top:${og ? 70 : 84}px;width:${og ? 420 : 460}px">
+    <p class="eyebrow" style="font-size:12px">Enquiry-to-CRM automation</p>
+    <h1 style="font-size:${og ? 76 : 84}px;line-height:.95;letter-spacing:-.045em;font-weight:600;margin-top:20px">Formwire</h1>
+    <p style="font-size:${og ? 20 : 22}px;line-height:1.45;margin-top:20px;color:#c4cee0">Form → CRM → WhatsApp → email → Slack, with retries, run logs and alerts.</p>
+  </div>
+  ${win("desktop-run-midflight-dark", `left:${og ? 500 : 540}px;top:${og ? 70 : 84}px;width:${og ? 760 : 800}px`)}
+  ${phone("mobile-run-midflight", `left:${og ? 430 : 470}px;top:${og ? 250 : 300}px;width:${og ? 180 : 210}px;padding:7px;border-radius:32px`)}`
+} else if (mode === "dribbble") {
+  html = `
+  <div class="z" style="position:absolute;left:84px;top:80px;right:84px;display:flex;justify-content:space-between;align-items:baseline">
+    <p style="font-weight:600;font-size:32px;letter-spacing:-.02em">Formwire</p>
+    <p class="eyebrow" style="font-size:13px">test run · attempt 2 of 3</p>
+  </div>
+  ${win("detail-canvas-dark", "left:84px;top:170px;width:1432px", "formwire · website-enquiry · running")}
+  <p class="mono z" style="position:absolute;left:84px;bottom:64px;font-size:19px;color:#c4cee0">✕ CRM API timed out · retrying in 874 ms → ✓ contact created on attempt 3</p>`
+} else if (mode === "frame") {
+  html = `${head(q.get("tag"), q.get("title"), q.get("sub"))}
+  ${win(q.get("shot"), "left:96px;top:356px;width:1408px")}`
+} else if (mode === "phones") {
+  const shots = (q.get("shots") || "").split(",")
+  html = `${head(q.get("tag"), q.get("title"), q.get("sub"))}
+  ${shots.map((s, i) => phone(s, `left:${230 + i * 410}px;top:${i === 1 ? 350 : 400}px;width:330px`)).join("")}`
+}
+document.body.insertAdjacentHTML("beforeend", html)
+</script>
+</body>
+</html>

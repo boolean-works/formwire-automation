@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Formwire design system: technical. Slate, electric violet and cyan, light and dark.
+ * Text-safe "ink" variants keep WCAG AA on both backgrounds.
+ */
+:root {
+  --fw-bg: #f8fafc;
+  --fw-surface: #ffffff;
+  --fw-surface-2: #f1f5f9;
+  --fw-surface-3: #e8edf4;
+  --fw-border: #e2e8f0;
+  --fw-border-strong: #cbd5e1;
+  --fw-text: #0f172a;
+  --fw-text-2: #334155;
+  --fw-muted: #5b6b82;
+  --fw-violet: #7c5cff;
+  --fw-violet-strong: #6a48f5;
+  --fw-violet-ink: #5a38e8;
+  --fw-violet-wash: #efebff;
+  --fw-cyan: #22d3ee;
+  --fw-cyan-ink: #0e7490;
+  --fw-cyan-wash: #e0f8fc;
+  --fw-success: #127035;
+  --fw-success-wash: #e3f6ea;
+  --fw-danger: #b91c1c;
+  --fw-danger-wash: #fde8e8;
+  --fw-warning: #a1500a;
+  --fw-warning-wash: #fdf0de;
+  --fw-grid: rgb(15 23 42 / 0.06);
+  --fw-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.18);
+  color-scheme: light;
+}
+.dark {
+  --fw-bg: #0b1222;
+  --fw-surface: #0f172a;
+  --fw-surface-2: #16203a;
+  --fw-surface-3: #1d2948;
+  --fw-border: #243150;
+  --fw-border-strong: #33446b;
+  --fw-text: #e6ebf5;
+  --fw-text-2: #c4cee0;
+  --fw-muted: #94a3b8;
+  --fw-violet-ink: #b3a3ff;
+  --fw-violet-wash: #231d4d;
+  --fw-cyan-ink: #22d3ee;
+  --fw-cyan-wash: #0b3341;
+  --fw-success: #4ade80;
+  --fw-success-wash: #0f2e1e;
+  --fw-danger: #f87171;
+  --fw-danger-wash: #3a1518;
+  --fw-warning: #fbbf24;
+  --fw-warning-wash: #3a2a0c;
+  --fw-grid: rgb(148 163 184 / 0.08);
+  --fw-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--fw-bg);
+  --color-surface: var(--fw-surface);
+  --color-surface-2: var(--fw-surface-2);
+  --color-surface-3: var(--fw-surface-3);
+  --color-line: var(--fw-border);
+  --color-line-strong: var(--fw-border-strong);
+  --color-fg: var(--fw-text);
+  --color-fg-2: var(--fw-text-2);
+  --color-muted: var(--fw-muted);
+  --color-violet: var(--fw-violet);
+  --color-violet-strong: var(--fw-violet-strong);
+  --color-violet-ink: var(--fw-violet-ink);
+  --color-violet-wash: var(--fw-violet-wash);
+  --color-cyan: var(--fw-cyan);
+  --color-cyan-ink: var(--fw-cyan-ink);
+  --color-cyan-wash: var(--fw-cyan-wash);
+  --color-ok: var(--fw-success);
+  --color-ok-wash: var(--fw-success-wash);
+  --color-bad: var(--fw-danger);
+  --color-bad-wash: var(--fw-danger-wash);
+  --color-warn: var(--fw-warning);
+  --color-warn-wash: var(--fw-warning-wash);
+
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-hero: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.035em;
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.025em;
+
+  --radius-fw: 10px;
+  --shadow-fw: var(--fw-shadow);
+  --ease-fw: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-flow-dash: flow-dash 0.9s linear infinite;
+  --animate-pulse-ring: pulse-ring 1.2s var(--ease-fw) infinite;
+  @keyframes flow-dash { to { stroke-dashoffset: -20; } }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(124 92 255 / 0.45); }
+    100% { box-shadow: 0 0 0 10px rgb(124 92 255 / 0); }
+  }
+}
+
+@layer base {
+  html { background: var(--fw-bg); color: var(--fw-text); -webkit-text-size-adjust: 100%; }
+  body { background: var(--fw-bg); font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; }
+  :focus-visible { outline: 2px solid var(--fw-violet); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: rgb(124 92 255 / 0.25); }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .fw-container { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .fw-container { padding-inline: 2rem; } }
+  .fw-eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fw-violet-ink); }
+  .fw-card { background: var(--fw-surface); border: 1px solid var(--fw-border); border-radius: var(--radius-fw); }
+  .fw-grid-bg {
+    background-image: linear-gradient(var(--fw-grid) 1px, transparent 1px), linear-gradient(90deg, var(--fw-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .fw-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding-inline: 1rem;
+    border-radius: 8px; font-size: 0.9375rem; font-weight: 550; white-space: nowrap;
+    transition: background-color 150ms var(--ease-fw), border-color 150ms var(--ease-fw), color 150ms var(--ease-fw), transform 150ms var(--ease-fw);
+  }
+  .fw-btn:active { transform: translateY(1px); }
+  .fw-btn-primary { background: var(--fw-violet-strong); color: #fff; }
+  .fw-btn-primary:hover { background: #5a38e8; }
+  .fw-btn-ghost { background: var(--fw-surface); color: var(--fw-text); border: 1px solid var(--fw-border); }
+  .fw-btn-ghost:hover { border-color: var(--fw-border-strong); background: var(--fw-surface-2); }
+  .fw-btn[disabled], .fw-btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+  .fw-input {
+    width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.9375rem;
+    background: var(--fw-surface); color: var(--fw-text); border: 1px solid var(--fw-border-strong);
+  }
+  .fw-input:focus-visible { outline: 2px solid var(--fw-violet); outline-offset: 0; border-color: transparent; }
+  .fw-kbd { font-family: var(--font-mono); font-size: 0.6875rem; padding: 0.125rem 0.375rem; border: 1px solid var(--fw-border-strong); border-radius: 4px; color: var(--fw-muted); }
+  .fw-code { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; }
+}
+
+/* React Flow, tuned to the theme */
+.react-flow { --xy-background-color: transparent; --xy-edge-stroke: var(--fw-border-strong); --xy-edge-stroke-width: 1.5; --xy-handle-background-color: var(--fw-surface); --xy-handle-border-color: var(--fw-violet); --xy-controls-button-background-color: var(--fw-surface); --xy-controls-button-color: var(--fw-text); --xy-controls-button-border-color: var(--fw-border); --xy-controls-button-background-color-hover: var(--fw-surface-2); --xy-minimap-background-color: var(--fw-surface); --xy-attribution-background-color: transparent; }
+.react-flow__controls-button { width: 32px; height: 32px; }
+.react-flow__edge.fw-live .react-flow__edge-path { stroke: var(--fw-cyan); stroke-width: 2.25; stroke-dasharray: 6 4; animation: var(--animate-flow-dash); }
+.react-flow__edge.fw-done .react-flow__edge-path { stroke: var(--fw-violet); stroke-width: 2; }
+.react-flow__edge.fw-skip .react-flow__edge-path { stroke-dasharray: 3 5; opacity: 0.5; }
+.react-flow__handle { width: 10px; height: 10px; border-width: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* Landing hero: a packet travels form → CRM → WhatsApp → email → Slack, steps light up, log lines print. */
+.fw-hero-step { animation: fw-light 6s var(--ease-fw) infinite both; animation-delay: calc(var(--i) * 0.62s); }
+@keyframes fw-light {
+  0%, 22%, 100% { border-color: var(--fw-border); box-shadow: none; }
+  6%, 14% { border-color: var(--fw-violet); box-shadow: 0 0 0 4px rgb(124 92 255 / 0.16); }
+}
+.fw-hero-step .fw-tick { animation: fw-tick 6s var(--ease-fw) infinite both; animation-delay: calc(var(--i) * 0.62s); }
+@keyframes fw-tick { 0%, 9% { opacity: 0; transform: scale(0.6); } 13%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.fw-packet { animation: fw-packet-y 6s cubic-bezier(0.45, 0, 0.2, 1) infinite both; }
+@keyframes fw-packet-y { 0% { top: 0%; opacity: 0; } 4% { opacity: 1; } 52% { top: 100%; opacity: 1; } 56%, 100% { top: 100%; opacity: 0; } }
+@media (min-width: 640px) {
+  .fw-packet { animation-name: fw-packet-x; }
+  @keyframes fw-packet-x { 0% { left: 0%; opacity: 0; } 4% { opacity: 1; } 52% { left: 100%; opacity: 1; } 56%, 100% { left: 100%; opacity: 0; } }
+}
+.fw-logline { animation: fw-print 6s steps(1) infinite both; animation-delay: calc(var(--i) * 0.62s + 0.25s); }
+@keyframes fw-print { 0% { opacity: 0; } 4%, 100% { opacity: 1; } }
